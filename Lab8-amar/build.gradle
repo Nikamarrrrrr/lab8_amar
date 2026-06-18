@@ -1,0 +1,14 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+    alias(libs.plugins.android.application) apply false
+}
+
+// Load local.properties so MAPS_API_KEY can be read by app/build.gradle
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+ext {
+    MAPS_API_KEY = localProperties.getProperty('MAPS_API_KEY', 'YOUR_API_KEY')
+}
